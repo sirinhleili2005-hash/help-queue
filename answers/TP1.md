@@ -13,4 +13,20 @@ Le dossier `database/migrations` contient 3 fichiers de migration.
 
 ### Question 4 : Champs Fillable
 Le modèle `User`, dans le fichier `app/Models/User.php`, contient les champs suivants : `name`, `email` et `password`.
+## Exercice 3 : Une première route
+
+### Question 2
+Le code d'erreur obtenu est **404 (Not Found)**, car la route `/helo` n'existe pas dans le fichier `routes/web.php`. La route correcte est `/hello`.
+
+## Exercice 4 : Une route avec un paramètre
+
+### Question 3
+La deuxième adresse `/hello/a/b` ne fonctionne pas parce que la route `/hello/{name}` accepte un seul paramètre (`name`). L'adresse contient deux segments (`a` et `b`), donc Laravel ne trouve aucune route correspondante et retourne une erreur 404.
+## Exercice 5 : Une première vue Blade
+
+### Question 4
+
+Lorsque je teste l'URL `/hello/<marquee>Bob`, le navigateur affiche `<marquee>` comme du texte au lieu de l'interpréter comme une balise HTML.
+
+On peut en déduire que la syntaxe `{{ }}` de Blade échappe automatiquement les caractères HTML. Cela permet de sécuriser l'affichage et de réduire les risques d'attaques XSS.
 
