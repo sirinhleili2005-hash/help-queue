@@ -36,3 +36,7 @@ Les colonnes `created_at` et `updated_at` sont générées par Laravel grâce à la l
 ### Question 6
 Illuminate\Database\Eloquent\MassAssignmentException: Add [name] to fillable property to allow mass assignment on [App\Models\Ticket].
 
+
+### Question 7
+
+Mon ticket porte le numéro **4** dans la liste, car il a été ajouté après les trois premiers tickets. La liste est triée par date de création croissante grâce à `orderBy('created_at')`, donc mon ticket apparaît en quatrième position.
