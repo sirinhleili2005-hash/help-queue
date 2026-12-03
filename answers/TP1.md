@@ -29,4 +29,8 @@ La deuxième adresse `/hello/a/b` ne fonctionne pas parce que la route `/hello/{
 Lorsque je teste l'URL `/hello/<marquee>Bob`, le navigateur affiche `<marquee>` comme du texte au lieu de l'interpréter comme une balise HTML.
 
 On peut en déduire que la syntaxe `{{ }}` de Blade échappe automatiquement les caractères HTML. Cela permet de sécuriser l'affichage et de réduire les risques d'attaques XSS.
+### Question 5
+La table `tickets` contient **7 colonnes** : `id`, `name`, `topic`, `description`, `status`, `created_at` et `updated_at`.
+
+Les colonnes `created_at` et `updated_at` sont générées par Laravel grâce à la ligne `$table->timestamps();`. La colonne `id` est créée grâce à `$table->id();`.
 
