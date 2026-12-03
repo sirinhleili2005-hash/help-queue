@@ -40,3 +40,25 @@ Illuminate\Database\Eloquent\MassAssignmentException: Add [name] to fillable pro
 ### Question 7
 
 Mon ticket porte le numéro **4** dans la liste, car il a été ajouté après les trois premiers tickets. La liste est triée par date de création croissante grâce à `orderBy('created_at')`, donc mon ticket apparaît en quatrième position.
+
+## Questions de fin de TP
+
+### Question 1 — Parcours d'une requête
+
+Lorsque l'utilisateur ouvre la page `/tickets`, la requête passe par les étapes suivantes :
+
+1. Le fichier `public/index.php` reçoit la requête.
+2. Le fichier `routes/web.php` reconnaît l'URL `/tickets`.
+3. La méthode `index()` du `TicketController` est appelée.
+4. Le contrôleur utilise le modèle `Ticket` pour récupérer les tickets depuis la base de données.
+5. La vue `resources/views/tickets/index.blade.php` affiche les tickets.
+6. Cette vue utilise le layout `resources/views/layouts/app.blade.php`.
+7. Laravel renvoie la page HTML au navigateur.
+
+### Question 2 — Migration
+
+Une migration est un fichier qui permet de créer ou de modifier la structure de la base de données à l'aide du code PHP. Elle est préférable à la création manuelle des tables, car elle permet de garder une trace des modifications, de les partager avec l'équipe et de reproduire la même structure sur plusieurs environnements.
+
+### Question 3 — Mass Assignment et fillable
+
+L'appel `Ticket::create()` a échoué parce que Laravel protège les modèles contre l'affectation massive des attributs. Les champs utilisés lors de la création doivent être autorisés dans la propriété `$fillable` du modèle `Ticket`. Après avoir ajouté les champs nécessaires à `$fillable`, la création des tickets fonctionne correctement.
