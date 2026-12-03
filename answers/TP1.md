@@ -1,36 +1,38 @@
-Ôªø# TP1 - Premiers pas avec Laravel
+# TP1 - Premiers pas avec Laravel
 
 ## Exercice 2 : Exploration du projet
 
 ### Question 1 : Route de la page d'accueil
-La route `/` est d√©finie dans le fichier `routes/web.php`. Elle utilise la m√©thode GET et retourne la vue `welcome`, qui correspond √† la page d'accueil de l'application.
+La route `/` est dÈfinie dans le fichier `routes/web.php`. Elle utilise la mÈthode GET et retourne la vue `welcome`, qui correspond ‡ la page d'accueil de l'application.
 
-### Question 2 : Configuration de la base de donn√©es
-La variable `DB_CONNECTION` dans le fichier `.env` poss√®de la valeur `sqlite`. L'application utilise donc SQLite comme syst√®me de gestion de base de donn√©es.
+### Question 2 : Configuration de la base de donnÈes
+La variable `DB_CONNECTION` dans le fichier `.env` possËde la valeur `sqlite`. L'application utilise donc SQLite comme systËme de gestion de base de donnÈes.
 
 ### Question 3 : Nombre de migrations
 Le dossier `database/migrations` contient 3 fichiers de migration.
 
 ### Question 4 : Champs Fillable
-Le mod√®le `User`, dans le fichier `app/Models/User.php`, contient les champs suivants : `name`, `email` et `password`.
-## Exercice 3 : Une premi√®re route
+Le modËle `User`, dans le fichier `app/Models/User.php`, contient les champs suivants : `name`, `email` et `password`.
+## Exercice 3 : Une premiËre route
 
 ### Question 2
 Le code d'erreur obtenu est **404 (Not Found)**, car la route `/helo` n'existe pas dans le fichier `routes/web.php`. La route correcte est `/hello`.
 
-## Exercice 4 : Une route avec un param√®tre
+## Exercice 4 : Une route avec un paramËtre
 
 ### Question 3
-La deuxi√®me adresse `/hello/a/b` ne fonctionne pas parce que la route `/hello/{name}` accepte un seul param√®tre (`name`). L'adresse contient deux segments (`a` et `b`), donc Laravel ne trouve aucune route correspondante et retourne une erreur 404.
-## Exercice 5 : Une premi√®re vue Blade
+La deuxiËme adresse `/hello/a/b` ne fonctionne pas parce que la route `/hello/{name}` accepte un seul paramËtre (`name`). L'adresse contient deux segments (`a` et `b`), donc Laravel ne trouve aucune route correspondante et retourne une erreur 404.
+## Exercice 5 : Une premiËre vue Blade
 
 ### Question 4
 
-Lorsque je teste l'URL `/hello/<marquee>Bob`, le navigateur affiche `<marquee>` comme du texte au lieu de l'interpr√©ter comme une balise HTML.
+Lorsque je teste l'URL `/hello/<marquee>Bob`, le navigateur affiche `<marquee>` comme du texte au lieu de l'interprÈter comme une balise HTML.
 
-On peut en d√©duire que la syntaxe `{{ }}` de Blade √©chappe automatiquement les caract√®res HTML. Cela permet de s√©curiser l'affichage et de r√©duire les risques d'attaques XSS.
+On peut en dÈduire que la syntaxe `{{ }}` de Blade Èchappe automatiquement les caractËres HTML. Cela permet de sÈcuriser l'affichage et de rÈduire les risques d'attaques XSS.
 ### Question 5
 La table `tickets` contient **7 colonnes** : `id`, `name`, `topic`, `description`, `status`, `created_at` et `updated_at`.
 
-Les colonnes `created_at` et `updated_at` sont g√©n√©r√©es par Laravel gr√¢ce √† la ligne `$table->timestamps();`. La colonne `id` est cr√©√©e gr√¢ce √† `$table->id();`.
+Les colonnes `created_at` et `updated_at` sont gÈnÈrÈes par Laravel gr‚ce ‡ la ligne `$table->timestamps();`. La colonne `id` est crÈÈe gr‚ce ‡ `$table->id();`.
+### Question 6
+Illuminate\Database\Eloquent\MassAssignmentException: Add [name] to fillable property to allow mass assignment on [App\Models\Ticket].
 
