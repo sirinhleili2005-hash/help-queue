@@ -10,8 +10,13 @@ class TicketController extends Controller
 {
     public function index()
     {
-        $tickets = Ticket::orderBy('created_at')->get();
-        return view('tickets.index', ['tickets' => $tickets]);
+        $waiting = Ticket::waiting()->orderBy('created_at')->get();
+        $helping = Ticket::helping()->orderBy('created_at')->get();
+
+        return view('tickets.index', [
+            'waiting' => $waiting,
+            'helping' => $helping,
+        ]);
     }
 
     public function create()
