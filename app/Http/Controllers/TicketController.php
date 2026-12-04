@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ticket;
+use App\Models\Topic;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -21,14 +22,16 @@ class TicketController extends Controller
 
     public function create()
     {
-        return view('tickets.create', ['topics' => Ticket::TOPICS]);
+        return view('tickets.create', [
+            'topics' => Topic::all(),
+        ]);
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:50'],
-            'topic' => ['required', Rule::in(Ticket::TOPICS)],
+            'topic_id' => ['required', 'exists:topics,id'],
             'description' => ['nullable', 'string', 'max:500'],
         ]);
 
