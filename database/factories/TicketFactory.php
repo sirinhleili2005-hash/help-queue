@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Ticket;
+use App\Models\Topic;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class TicketFactory extends Factory
@@ -11,7 +12,7 @@ class TicketFactory extends Factory
     {
         return [
             'name' => fake()->firstName(),
-            'topic' => fake()->randomElement(Ticket::TOPICS),
+            'topic_id' => Topic::inRandomOrder()->value('id'),
             'description' => fake()->sentence(),
         ];
     }

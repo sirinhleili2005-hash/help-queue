@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('tickets', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('topic');
+            $table->foreignId('topic_id')->constrained()->cascadeOnDelete();
             $table->text('description')->nullable();
             $table->string('status')->default('waiting');
             $table->timestamps();
