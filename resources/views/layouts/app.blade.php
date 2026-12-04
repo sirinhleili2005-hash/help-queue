@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +13,7 @@
             padding: 0 16px;
             color: #1f2933;
         }
+
         header {
             display: flex;
             justify-content: space-between;
@@ -20,17 +22,20 @@
             padding-bottom: 12px;
             margin-bottom: 24px;
         }
+
         header a {
             text-decoration: none;
             color: inherit;
             font-weight: 700;
         }
+
         .ticket {
             border: 1px solid #ddd;
             border-radius: 8px;
             padding: 12px 16px;
             margin-bottom: 12px;
         }
+
         .topic {
             background: #eef2ff;
             border-radius: 99px;
@@ -38,12 +43,28 @@
             font-size: 14px;
             margin-left: 8px;
         }
+
+        .flash {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            border-radius: 8px;
+            padding: 10px 14px;
+        }
+
+        .error {
+            color: #b91c1c;
+        }
     </style>
 </head>
 <body>
     <header>
-        <a href="/tickets">Help Queue</a>
+        <a href="{{ route('tickets.index') }}">Help Queue</a>
+        <a href="{{ route('tickets.create') }}">+ Ask for help</a>
     </header>
+
+    @if (session('message'))
+        <p class="flash">{{ session('message') }}</p>
+    @endif
 
     <main>
         @yield('content')
