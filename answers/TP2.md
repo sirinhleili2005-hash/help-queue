@@ -39,3 +39,7 @@ Dans le code source HTML, on remarque que le formulaire de suppression utilise d
 
 Ces champs permettent de sécuriser et de gérer correctement la suppression d'un ticket.
 
+## Exercice 7 – Question 8
+
+La commande `php artisan route:list --path=tickets` affiche les cinq routes utilisées pour gérer les tickets : index, create, store, show et destroy.
+La commande affiche les mêmes cinq routes qu'avant. La différence est que les routes sont maintenant déclarées avec une seule instruction `Route::resource`, au lieu de cinq instructions séparées. Laravel génère automatiquement les routes et les associe aux méthodes correspondantes du contrôleur.
