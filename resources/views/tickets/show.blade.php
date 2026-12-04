@@ -7,8 +7,12 @@
 
 <p>
     <span class="topic">{{ $ticket->topic }}</span>
-    · {{ $ticket->status }}
+    - {{ $ticket->status }}
 </p>
+
+@if ($position !== null)
+    <p>Your position in the queue: {{ $position }}</p>
+@endif
 
 <p>{{ $ticket->description ?? 'No description.' }}</p>
 
@@ -36,6 +40,6 @@
 </form>
 
 <p>
-    <a href="{{ route('tickets.index', $ticket) }}">? Back to the queue</a>
+    <a href="{{ route('tickets.index') }}">Back to the queue</a>
 </p>
 @endsection

@@ -40,7 +40,18 @@ class TicketController extends Controller
 
     public function show(Ticket $ticket)
     {
-        return view('tickets.show', ['ticket' => $ticket]);
+        $position = null;
+
+        if ($ticket->status === 'waiting') {
+            $position = Ticket::waiting()
+                ->where('created_at', '<', $ticket->created_at)
+                ->count() + 1;
+        }
+
+        return view('tickets.show', [
+            'ticket' => $ticket,
+            'position' => $position,
+        ]);
     }
 
     public function update(Request $request, Ticket $ticket)
