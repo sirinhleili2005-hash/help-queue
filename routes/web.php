@@ -23,3 +23,4 @@ Route::get('/tickets/create', [TicketController::class, 'create'])->name('ticket
 Route::post('/tickets', [TicketController::class, 'store'])->name('tickets.store');
 
 Route::get('/tickets/{ticket}', [TicketController::class, 'show'])->name('tickets.show');
+Route::delete('/tickets/{ticket}', [TicketController::class, 'destroy'])->name('tickets.destroy');

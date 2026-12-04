@@ -30,4 +30,12 @@ Le nom « Sirin » reste affiché dans le formulaire grâce à la fonction `old('name
 La validation côté serveur est indispensable, même si le formulaire propose une liste de choix limitée, car un utilisateur peut modifier les données envoyées depuis son navigateur.
 
 La règle `Rule::in(Ticket::TOPICS)` vérifie que le sujet envoyé appartient réellement à la liste des sujets autorisés. Cela empêche l'enregistrement de valeurs non autorisées, comme « Cooking ».
+## Exercice 6 – Question 7
+
+Dans le code source HTML, on remarque que le formulaire de suppression utilise deux champs cachés :
+
+- `_token` : généré par la directive `@csrf`, il protège l'application contre les attaques CSRF.
+- `_method` : généré par la directive `@method('DELETE')`, il permet d'envoyer une requête DELETE, car les formulaires HTML classiques ne prennent en charge que GET et POST.
+
+Ces champs permettent de sécuriser et de gérer correctement la suppression d'un ticket.
 

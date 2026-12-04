@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Ticket;
@@ -11,7 +10,6 @@ class TicketController extends Controller
     public function index()
     {
         $tickets = Ticket::orderBy('created_at')->get();
-
         return view('tickets.index', ['tickets' => $tickets]);
     }
 
@@ -19,22 +17,31 @@ class TicketController extends Controller
     {
         return view('tickets.create', ['topics' => Ticket::TOPICS]);
     }
-public function store(Request $request)
-{
-    $validated = $request->validate([
-        'name' => ['required', 'string', 'max:50'],
-        'topic' => ['required', Rule::in(Ticket::TOPICS)],
-        'description' => ['nullable', 'string', 'max:500'],
-    ]);
 
-    Ticket::create($validated);
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:50'],
+            'topic' => ['required', Rule::in(Ticket::TOPICS)],
+            'description' => ['nullable', 'string', 'max:500'],
+        ]);
 
-    return redirect()->route('tickets.index')
-        ->with('message', 'You are in the queue!');
-}
+        Ticket::create($validated);
+
+        return redirect()->route('tickets.index')
+            ->with('message', 'You are in the queue!');
+    }
 
     public function show(Ticket $ticket)
     {
         return view('tickets.show', ['ticket' => $ticket]);
+    }
+
+    public function destroy(Ticket $ticket)
+    {
+        $ticket->delete();
+
+        return redirect()->route('tickets.index')
+            ->with('message', 'Ticket removed.');
     }
 }
