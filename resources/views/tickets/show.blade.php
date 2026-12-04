@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', $ticket->name)
@@ -15,6 +14,19 @@
 
 <p>Asked {{ $ticket->created_at->diffForHumans() }}</p>
 
+@if ($ticket->status !== 'done')
+<form method="POST" action="{{ route('tickets.update', $ticket) }}">
+    @csrf
+    @method('PATCH')
+
+    <input type="hidden" name="status" value="{{ $ticket->status === 'waiting' ? 'helping' : 'done' }}">
+
+    <button type="submit">
+        {{ $ticket->status === 'waiting' ? 'Start helping' : 'Mark as done' }}
+    </button>
+</form>
+@endif
+
 <form method="POST" action="{{ route('tickets.destroy', $ticket) }}"
       onsubmit="return confirm('Remove this ticket?')">
     @csrf
@@ -24,6 +36,6 @@
 </form>
 
 <p>
-    <a href="{{ route('tickets.index') }}">? Back to the queue</a>
+    <a href="{{ route('tickets.index', $ticket) }}">? Back to the queue</a>
 </p>
 @endsection

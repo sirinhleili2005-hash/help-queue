@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Ticket;
@@ -35,6 +36,19 @@ class TicketController extends Controller
     public function show(Ticket $ticket)
     {
         return view('tickets.show', ['ticket' => $ticket]);
+    }
+
+    public function update(Request $request, Ticket $ticket)
+    {
+        $validated = $request->validate([
+            'status' => ['required', Rule::in(Ticket::STATUSES)],
+        ]);
+
+        $ticket->status = $validated['status'];
+        $ticket->save();
+
+        return redirect()->route('tickets.show', $ticket)
+            ->with('message', 'Status updated.');
     }
 
     public function destroy(Ticket $ticket)
