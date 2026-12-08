@@ -1,3 +1,4 @@
+
 # Help Queue
 
 A Laravel web application that allows students to ask for help and manage a help queue.
@@ -13,7 +14,7 @@ A Laravel web application that allows students to ask for help and manage a help
   - done
 - Display the position of a waiting ticket.
 - View tickets related to a specific topic.
-- Access the queue data in JSON format.
+- Access the waiting queue data in JSON format.
 
 ## Requirements
 
@@ -25,25 +26,31 @@ A Laravel web application that allows students to ask for help and manage a help
 
 ## Installation
 
-1. Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/sirinhleili2005-hash/help-queue.git
 ```
 
-2. Open the project folder:
+### 2. Open the project folder
 
 ```bash
 cd help-queue
 ```
 
-3. Install dependencies:
+### 3. Install PHP dependencies
 
 ```bash
 composer install
 ```
 
-4. Create the environment file.
+### 4. Install JavaScript dependencies
+
+```bash
+npm install
+```
+
+### 5. Create the environment file
 
 For Windows PowerShell:
 
@@ -57,13 +64,13 @@ For Linux/macOS:
 cp .env.example .env
 ```
 
-5. Generate the application key:
+### 6. Generate the application key
 
 ```bash
 php artisan key:generate
 ```
 
-6. Create the SQLite database.
+### 7. Create the SQLite database
 
 For Windows PowerShell:
 
@@ -77,19 +84,27 @@ For Linux/macOS:
 touch database/database.sqlite
 ```
 
-7. Run migrations and seed the database:
+Make sure that the `.env` file uses SQLite:
 
-```bash
-php artisan migrate:fresh --seed
+```env
+DB_CONNECTION=sqlite
 ```
 
-8. Start the Laravel server:
+### 8. Run migrations and seed the database
 
 ```bash
-php artisan serve
+php artisan migrate --seed
 ```
 
-9. Open the application:
+### 9. Start the development environment
+
+```bash
+composer run dev
+```
+
+### 10. Open the application
+
+Visit:
 
 http://127.0.0.1:8000
 
@@ -100,7 +115,7 @@ http://127.0.0.1:8000
 | `/tickets` | Display the help queue |
 | `/tickets/create` | Create a ticket |
 | `/topics/{topic}` | Display tickets by topic |
-| `/queue.json` | Get queue data in JSON format |
+| `/queue.json` | Get waiting tickets in JSON format |
 
 ## Technologies
 
@@ -108,4 +123,5 @@ http://127.0.0.1:8000
 - Laravel
 - Blade
 - SQLite
+- JavaScript and npm
 - Git and GitHub
