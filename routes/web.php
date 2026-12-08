@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\TicketController;
@@ -24,5 +25,5 @@ Route::get('/topics/{topic}', [TopicController::class, 'show'])
     ->name('topics.show');
 
 Route::get('/queue.json', function () {
-    return Ticket::with('topic')->get();
+    return Ticket::with('topic')->waiting()->get();
 });
