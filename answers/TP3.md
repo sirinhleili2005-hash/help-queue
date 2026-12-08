@@ -64,9 +64,9 @@ Lors de mon test, la page Laravel affichait un ticket.
 
 ## Exercice 7 – Réponse JSON
 
-J’ai créé une route `/queue.json` qui retourne les tickets au format JSON avec leur sujet associé.
+J’ai créé une route `/queue.json` qui retourne les tickets ayant le statut `waiting` au format JSON avec leur sujet associé.
 
-J’ai testé cette route dans le navigateur et obtenu 9 tickets dans le résultat de mon test.
+J’ai testé cette route dans le navigateur et obtenu **8 tickets** dans le résultat de mon test.
 
 Chaque ticket contient ses informations ainsi que les informations de son sujet, comme `id`, `name`, `created_at` et `updated_at`.
 
